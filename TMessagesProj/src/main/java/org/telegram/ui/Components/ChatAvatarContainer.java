@@ -768,13 +768,22 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
 
     private boolean glassMode;
     public void setGlassMode() {
+        if (glassMode) {
+            return;
+        }
+        glassMode = true;
         if (titleTextView != null) {
             titleTextView.setTextSizePx(dp(17.5f));
         }
         if (subtitleTextView != null) {
             subtitleTextView.setTextSizePx(dp(13.5f));
         }
-        glassMode = true;
+        if (animatedSubtitleTextView != null) {
+            animatedSubtitleTextView.setTextSize(dp(13.5f));
+        }
+        requestLayout();
+        invalidate();
+        checkActionBar(false);
     }
 
     @Override
